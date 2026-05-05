@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import Axios from 'axios'
 let Employee=()=>{
     let [users,setUsers]  = useState([]);
+    
     useEffect(()=>{
         Axios.get('https://jsonplaceholder.typicode.com/users')
         .then((resp)=>{setUsers(resp.data)})
         .catch((err)=>{console.log(err)})
     },[])
+    
     return <div>
                 <h3>Employee Component</h3>
                 <pre>{JSON.stringify(users)}</pre>
